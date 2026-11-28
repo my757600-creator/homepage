@@ -142,6 +142,8 @@ section{padding:96px 0}
 .work{position:relative;border-radius:var(--r-lg);overflow:hidden;cursor:pointer;background:var(--card);aspect-ratio:1;transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
 .work:hover{transform:translateY(-6px) rotate(.6deg)}
 .work img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.work .live{position:absolute;inset:0;overflow:hidden;pointer-events:none;background:#fff}
+.work .live iframe{width:400%;height:400%;border:0;transform:scale(.25);transform-origin:0 0}
 .work .ic{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:8px;font-size:46px}
 .work .ic small{font-size:13px;font-weight:700;color:var(--ink)}
 .work .go{position:absolute;top:10px;right:10px;background:var(--ink);color:#fff;font-size:12px;font-weight:700;padding:5px 10px;border-radius:99px}
@@ -589,19 +591,27 @@ function renderWorks() {
   var list = filtered('works', 'category');
   if (!list.length) { $('wkGrid').innerHTML = '<div class="empty">곧 학생 작품이 전시됩니다.</div>'; $('wkMore').innerHTML = ''; return; }
   $('wkGrid').innerHTML = list.slice(0, VIEW.works.show).map(function (x, k) {
+    var fid = String(x.id || '').replace(/^d-/, '');
     var cover = x.photo ? img(x.photo, 600) : x.thumb ? '<img loading="lazy" src="' + esc(x.thumb) + '" alt="">'
-      : '<div class="ic"><span>' + (x.kind === 'html' ? '💻' : x.kind === 'link' ? '🔗' : '🎨') + '</span><small>' + esc(x.label || '학생 작품') + '</small></div>';
+      : (x.kind === 'html' && x.link) ? '<img loading="lazy" src="covers/' + esc(fid) + '.jpg" alt="" onerror="liveCover(this,\'' + esc(x.link) + '\')">'
+      : '<div class="ic"><span>' + (x.kind === 'link' ? '🔗' : '🎨') + '</span><small>' + esc(x.label || '학생 작품') + '</small></div>';
     return '<div class="work rv" style="transition-delay:' + (k % 4) * .06 + 's" onclick="openWork(' + x._i + ')">' + cover +
       (x.link ? '<span class="go">' + esc(x.label ? x.label + ' ▶' : '체험 ▶') + '</span>' : '') +
-      '<div class="nm"><b>' + esc(x.title) + '</b><small>' + esc([x.author, x.category].filter(String).join(' · ')) + '</small></div></div>';
+      '<div class="nm"><b>' + esc(x.title) + '</b><small>' + esc([x.author, x.category].filter(Boolean).join(' · ')) + '</small></div></div>';
   }).join('');
   moreBtn('works', list.length, 'wkMore'); reveal($('wkGrid'));
+}
+// 표지 사진이 아직 없는 웹 작품은 실제 첫 화면을 작게 줄여서 보여 줌
+function liveCover(el, url) {
+  var d = document.createElement('div'); d.className = 'live';
+  d.innerHTML = '<iframe src="' + url + '" loading="lazy" tabindex="-1" scrolling="no" title="작품 첫 화면"></iframe>';
+  el.replaceWith(d);
 }
 function openWork(i) {
   var x = D.works[i];
   $('mbody').innerHTML = (x.kind === 'html' && x.link ? '<div class="play"><iframe src="' + esc(x.link) + '" allow="autoplay; fullscreen" title="작품 실행"></iframe></div>'
       : x.photo ? '<div class="slider">' + img(x.photo, 1600) + '</div>' : x.thumb ? '<div class="slider"><img src="' + esc(x.thumb) + '" alt=""></div>' : '') +
-    '<div class="mtx">' + (x.category ? '<span class="pill">' + esc(x.category) + '</span>' : '') + '<h3>' + esc(x.title) + '</h3><div class="meta">' + esc([x.author, x.school].filter(String).join(' · ')) + '</div>' +
+    '<div class="mtx">' + (x.category ? '<span class="pill">' + esc(x.category) + '</span>' : '') + '<h3>' + esc(x.title) + '</h3><div class="meta">' + esc([x.author, x.school].filter(Boolean).join(' · ')) + '</div>' +
     (x.desc ? '<p>' + esc(x.desc) + '</p>' : '') + (x.link ? '<a class="btn p" href="' + esc(x.link) + '" target="_blank" rel="noopener" style="margin-top:16px">새 창에서 체험하기 →</a>' : '') + '</div>';
   openModal();
 }
