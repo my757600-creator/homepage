@@ -57,7 +57,7 @@ nav ul .btn{margin-left:10px}
 .burger{display:none;width:44px;height:44px;border-radius:12px;font-size:22px}
 
 /* ---------- 히어로 (7 : 5) ---------- */
-.hero{padding:56px 0 96px}
+.hero{padding:56px 0 64px}
 .hero .wrap{display:grid;grid-template-columns:7fr 5fr;gap:40px;align-items:center}
 .badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:99px;background:var(--card);color:var(--ink);font-size:13px;font-weight:600}
 .badge i{width:8px;height:8px;border-radius:50%;background:#7AB040;animation:ping 2s infinite}
@@ -82,7 +82,7 @@ nav ul .btn{margin-left:10px}
 .stage3d.nogl::before{content:"🤖";font-size:120px}
 
 /* ---------- 섹션 공통 ---------- */
-section{padding:96px 0}
+section{padding:56px 0}
 .kick{font-size:12px;font-weight:700;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase;display:flex;align-items:center;gap:8px}
 .kick::before{content:"";width:22px;height:8px;border-radius:99px;background:linear-gradient(90deg,#7AB040 33%,var(--coral) 33% 66%,var(--blue) 66%)}
 .sh2{font-size:clamp(32px,4.2vw,56px);line-height:1.08;letter-spacing:-.04em;margin:14px 0 14px}
@@ -303,7 +303,7 @@ footer .links a:hover{color:var(--ink)}
   .hero{padding:28px 0 72px}
   .hero .wrap{grid-template-columns:1fr}
   .stage3d{order:-1;aspect-ratio:1/.8}
-  section{padding:72px 0}
+  section{padding:40px 0}
   .feats,.grades,.cards{grid-template-columns:1fr}
   .works{grid-template-columns:repeat(2,1fr)}
   .feat{min-height:260px}
@@ -423,7 +423,7 @@ footer .links a:hover{color:var(--ink)}
   </div>
 </section>
 
-<section id="contact">
+<section id="contact" style="padding-bottom:28px">
   <div class="wrap">
     <div class="ctaband rv">
       <div><div class="kick">Contact</div><h2 class="sh2">우리 학교에도<br>상상나래 수업을!</h2><p class="lede">학교·기관 출강, 방과후, 캠프, 과학·AI 체험부스 운영 등 편하게 문의해 주세요. 확인 후 바로 연락드려요.</p><div style="margin-top:28px"><button class="btn p" onclick="openInq()">문의서 작성하기 →</button></div></div>
