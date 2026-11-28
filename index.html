@@ -154,7 +154,7 @@ section{padding:96px 0}
 .custom .clay{flex:0 0 auto}
 .custom div.t{flex:1;min-width:240px}
 .custom h3{font-size:26px;margin-bottom:6px}
-.belt{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);padding:10px 0}
+.belt{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);padding:10px 0;border-radius:var(--r-xl)}
 .belt .row{display:flex;gap:16px;width:max-content;animation:belt 50s linear infinite}
 .belt:hover .row{animation-play-state:paused}
 .belt.rev .row{animation-direction:reverse;animation-duration:60s}
@@ -389,9 +389,9 @@ footer .links a:hover{color:var(--ink)}
   <div class="wrap">
     <div class="head"><div><div class="kick rv">Tools</div><h2 class="sh2 rv">수업에 쓰는 교구</h2><p class="lede rv">학년과 수업 장소에 맞춰 교구를 고릅니다. 초등은 블록 코딩 중심으로 운영합니다.</p></div></div>
     <div class="custom rv"><div class="clay" style="background:#fff3c2">🏫</div><div class="t"><h3>학교에서 원하는 커리큘럼으로 맞춤 제공</h3><p>학년·차시·예산·보유 기기(노트북·태블릿)에 맞춰 교구와 수업 내용을 새로 구성해 드립니다.</p></div><button class="btn p" onclick="openInq()">맞춤 커리큘럼 문의</button></div>
+    <div class="belt"><div class="row" id="belt1"></div></div>
+    <div class="belt rev" style="margin-top:6px"><div class="row" id="belt2"></div></div>
   </div>
-  <div class="belt"><div class="row" id="belt1"></div></div>
-  <div class="belt rev" style="margin-top:6px"><div class="row" id="belt2"></div></div>
 </section>
 
 <section id="grade">
