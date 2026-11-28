@@ -224,12 +224,13 @@ section{padding:96px 0}
 .pile .clay:nth-child(4){left:30%;top:62%;width:80px;height:80px;font-size:38px;background:var(--peach);animation-delay:-3s}
 
 /* ---------- 푸터 (크림 + 점토 언덕) ---------- */
-footer{background:var(--surf);position:relative;overflow:hidden;padding:80px 0 210px;margin-top:96px;font-size:14px;color:var(--body)}
-footer .cols{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+footer{padding:0 0 32px;margin-top:0;font-size:14px;color:var(--body)}
+footer .fbox{position:relative;overflow:hidden;background:var(--surf);border-radius:var(--r-xl);padding:56px 56px 200px}
+footer .cols{position:relative;z-index:1;display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
 footer .nocopy{font-size:12px;color:var(--soft);margin-top:8px}
 footer .links a{display:block;margin:6px 0;color:var(--muted)}
 footer .links a:hover{color:var(--ink)}
-.hills{position:absolute;left:0;right:0;bottom:0;height:200px}
+.hills{position:absolute;left:0;right:0;bottom:0;height:170px}
 .hills i{position:absolute;bottom:-60%;border-radius:50% 50% 0 0;box-shadow:inset -18px 14px 30px rgba(255,255,255,.35),inset 18px -10px 30px rgba(0,0,0,.12)}
 .hills i:nth-child(1){left:-8%;width:46%;height:160%;background:var(--green)}
 .hills i:nth-child(2){left:28%;width:38%;height:130%;background:var(--peach)}
@@ -294,6 +295,7 @@ footer .links a:hover{color:var(--ink)}
   .pile{height:200px}
 }
 @media (max-width:768px){
+  footer .fbox{padding:36px 26px 170px}
   nav ul{position:fixed;top:68px;left:12px;right:12px;flex-direction:column;align-items:stretch;background:var(--canvas);border:1px solid var(--line);border-radius:var(--r-lg);padding:10px;transform:translateY(-12px);opacity:0;pointer-events:none;transition:.3s}
   nav ul.open{transform:none;opacity:1;pointer-events:auto}
   nav ul .btn{margin:6px 0 0}
@@ -431,7 +433,8 @@ footer .links a:hover{color:var(--ink)}
 </section>
 
 <footer>
-  <div class="wrap cols">
+  <div class="wrap fbox">
+  <div class="cols">
     <div>
       <a class="logo" href="#top"><svg viewBox="0 0 100 100"><path fill="#DB4A22" d="M75,92 C82,74 94,52 90,28 C87,10 68,4 59,13 C51,21 56,31 63,40 C71,53 77,70 75,92 Z"/><path fill="#7AB040" d="M70,90 C64,66 52,44 35,36 C23,30 10,35 11,47 C12,58 25,62 37,64 C51,67 63,76 70,90 Z"/><path fill="#0E86CC" d="M64,88 C51,77 33,71 17,72 C7,73 3,83 9,88 C15,93 26,90 37,88 C47,86 56,86 64,88 Z"/></svg><span>상상<span class="b">나래</span></span></a>
       <p style="margin-top:12px">© 상상나래 · 상상이 날개를 다는 AI·SW 교육</p>
@@ -440,6 +443,7 @@ footer .links a:hover{color:var(--ink)}
     <div class="links"><a href="#program">교육 프로그램</a><a href="#works">학생 작품</a><a href="#news">AI 소식</a><a href="#" onclick="openInq();return false">교육 문의</a><a id="admLink" href="#" target="_blank" rel="noopener" style="opacity:.6">관리자</a></div>
   </div>
   <div class="hills" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  </div>
 </footer>
 
 <button class="fab" onclick="openInq()">✍️ 교육 문의</button>
