@@ -75,11 +75,25 @@ nav ul .btn{margin-left:10px}
 .hero .proof{display:flex;gap:10px;flex-wrap:wrap;margin-top:36px;opacity:0;animation:wIn .8s 1.3s forwards}
 .hero .proof span{font-size:13px;font-weight:600;color:var(--ink);background:#fff;border:1px solid var(--line);padding:7px 12px;border-radius:99px}
 .stage3d{position:relative;aspect-ratio:1/1.02;border-radius:var(--r-xl);background:radial-gradient(120% 80% at 50% 0%,#fff7e4 0%,#f8edd2 60%,#f2e3c2 100%);overflow:hidden;opacity:0;transform:scale(.94);animation:wIn 1s .3s cubic-bezier(.2,1.3,.4,1) forwards}
-.stage3d canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
-.stage3d .sun{position:absolute;right:12%;top:10%;width:18%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe680,#f2c418 60%,#d9a800);box-shadow:inset -6px -8px 14px rgba(0,0,0,.12)}
-.stage3d .tip{position:absolute;left:16px;bottom:14px;font-size:12px;font-weight:600;color:#8a7a55;background:rgba(255,255,255,.7);padding:5px 10px;border-radius:99px}
-.stage3d.nogl{display:grid;place-items:center}
-.stage3d.nogl::before{content:"🤖";font-size:120px}
+.stage3d .hill{position:absolute;bottom:22%;border-radius:50% 50% 0 0;box-shadow:inset -14px 12px 24px rgba(255,255,255,.35),inset 14px -8px 24px rgba(0,0,0,.1)}
+.stage3d .h1{left:-10%;width:62%;height:42%;background:#a9d67a}
+.stage3d .h2{right:-12%;width:56%;height:34%;background:#ffb084}
+.stage3d .h3{left:34%;width:40%;height:26%;background:#7fbde3}
+.stage3d .floor{position:absolute;left:0;right:0;bottom:0;height:24%;background:linear-gradient(#f0dfbf,#e8d4ae);border-radius:50% 50% 0 0/18% 18% 0 0}
+.stage3d .char{position:absolute;bottom:9%;will-change:transform;transition:transform .25s ease-out}
+.stage3d .char img{position:relative;width:100%;height:auto;filter:drop-shadow(0 18px 18px rgba(80,50,10,.18))}
+.stage3d .bot{left:6%;width:41%}
+.stage3d .dog{right:3%;width:54%;bottom:5%}
+.stage3d .bot img{animation:hop 2.6s ease-in-out infinite;transform-origin:50% 100%}
+.stage3d .dog img{animation:wag 3.2s ease-in-out infinite;transform-origin:40% 100%}
+.stage3d .shadow{position:absolute;left:12%;right:12%;bottom:-2%;height:9%;border-radius:50%;background:radial-gradient(closest-side,rgba(90,60,20,.35),transparent);animation:shad 2.6s ease-in-out infinite}
+.stage3d .dog .shadow{animation-duration:3.2s;left:6%;right:6%}
+@keyframes hop{0%,100%{transform:translateY(0) scale(1,1)}10%{transform:translateY(0) scale(1.04,.96)}40%{transform:translateY(-9%) scale(.98,1.03) rotate(-2deg)}70%{transform:translateY(0) scale(1.03,.97)}85%{transform:translateY(-2%) rotate(1deg)}}
+@keyframes shad{0%,100%,70%{transform:scale(1);opacity:1}40%{transform:scale(.75);opacity:.55}}
+@keyframes wag{0%,100%{transform:rotate(0)}25%{transform:rotate(-3deg) translateY(-2%)}50%{transform:rotate(0) translateY(0)}75%{transform:rotate(2.5deg) translateY(-1%)}}
+.stage3d .spark{position:absolute;color:#f2c418;font-size:22px;animation:twk 2.4s ease-in-out infinite}
+.stage3d .s1{left:44%;top:16%}.stage3d .s2{left:12%;top:24%;color:#0E86CC;animation-delay:-.8s;font-size:16px}.stage3d .s3{right:30%;top:36%;color:#DB4A22;animation-delay:-1.6s;font-size:18px}
+@keyframes twk{0%,100%{transform:scale(.4) rotate(0);opacity:0}50%{transform:scale(1.1) rotate(90deg);opacity:1}}
 
 /* ---------- 섹션 공통 ---------- */
 section{padding:56px 0}
@@ -349,7 +363,14 @@ footer .links a:hover{color:var(--ink)}
       </div>
       <div class="proof"><span>🏫 초·중·고 출강</span><span>🎪 과학·AI 체험부스</span><span>🧩 학교 맞춤 커리큘럼</span></div>
     </div>
-    <div class="stage3d" id="stage3d"><span class="sun"></span><canvas id="gl"></canvas><span class="tip">🖱 끌어서 돌려 보세요</span></div>
+    <div class="stage3d" id="stage3d">
+      <span class="sun"></span>
+      <span class="hill h1"></span><span class="hill h2"></span><span class="hill h3"></span>
+      <span class="floor"></span>
+      <div class="char bot" data-depth="18"><span class="shadow"></span><img src="assets/robot.webp" alt="상상나래 로봇" width="442" height="700"></div>
+      <div class="char dog" data-depth="30"><span class="shadow"></span><img src="assets/robodog.webp" alt="상상나래 로봇 강아지" width="652" height="700"></div>
+      <span class="spark s1">✦</span><span class="spark s2">✦</span><span class="spark s3">✦</span>
+    </div>
   </div>
 </header>
 
@@ -747,136 +768,18 @@ if (IS_BOT) {
 })();
 </script>
 
-<!-- ---------- 히어로: 점토(클레이) 3D 장면 — 로봇 마스코트 + 로고 꽃 ---------- -->
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-<script type="module">
-const box = document.getElementById('stage3d');
-let THREE, RB;
-try {
-  THREE = await import('three');
-  RB = (await import('three/addons/geometries/RoundedBoxGeometry.js')).RoundedBoxGeometry;
-} catch (e) { box.classList.add('nogl'); }
-if (THREE) start();
-
-function start() {
-  const canvas = document.getElementById('gl');
-  let renderer;
-  try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); } catch (e) { box.classList.add('nogl'); return; }
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
-  const scene = new THREE.Scene();
-  const cam = new THREE.PerspectiveCamera(32, 1, .1, 100);
-  cam.position.set(0, 3.2, 13.5);
-
-  scene.add(new THREE.HemisphereLight(0xfff6e0, 0xe8c9a0, 1.6));
-  const sun = new THREE.DirectionalLight(0xffffff, 2.4);
-  sun.position.set(4, 9, 6); sun.castShadow = true;
-  sun.shadow.mapSize.set(1024, 1024); sun.shadow.radius = 8; sun.shadow.bias = -0.0015;
-  Object.assign(sun.shadow.camera, { left: -8, right: 8, top: 8, bottom: -8 });
-  scene.add(sun);
-
-  // 점토 재질 (살짝 거칠고 무광)
-  const clay = c => new THREE.MeshStandardMaterial({ color: c, roughness: .72, metalness: 0 });
-  const add = (geo, mat, parent, pos = [0, 0, 0]) => { const m = new THREE.Mesh(geo, mat); m.position.set(...pos); m.castShadow = m.receiveShadow = true; parent.add(m); return m; };
-
-  const world = new THREE.Group(); scene.add(world);
-  // 바닥 (점토 원판)
-  const ground = add(new THREE.CylinderGeometry(5.2, 5.4, .5, 64), clay(0xf3dcb0), world, [0, -.25, 0]);
-  // 뒤쪽 점토 언덕
-  const hill = (r, c, x, z, sy) => { const h = add(new THREE.SphereGeometry(r, 40, 24, 0, Math.PI * 2, 0, Math.PI / 2), clay(c), world, [x, 0, z]); h.scale.y = sy; return h; };
-  hill(2.4, 0xa9d67a, -2.6, -2.2, .9); hill(1.8, 0xffb084, 2.8, -2.4, 1.1); hill(1.3, 0x7fbde3, .4, -3.2, 1.2);
-
-  // ----- 로봇 마스코트 -----
-  const bot = new THREE.Group(); bot.position.set(-1.1, 0, .6); world.add(bot);
-  const body = add(new RB(1.9, 1.7, 1.5, 6, .45), clay(0x0E86CC), bot, [0, 1.35, 0]);
-  add(new RB(1.2, .5, .1, 4, .08), clay(0xfffaf0), body, [0, -.1, .76]);               // 배 화면
-  const heart = add(new THREE.SphereGeometry(.12, 20, 20), new THREE.MeshStandardMaterial({ color: 0xDB4A22, emissive: 0xDB4A22, emissiveIntensity: .6 }), body, [-.32, -.1, .82]);
-  const btn2 = add(new THREE.SphereGeometry(.1, 20, 20), clay(0xf2c418), body, [.05, -.1, .82]);
-  const btn3 = add(new THREE.SphereGeometry(.1, 20, 20), clay(0x7AB040), body, [.35, -.1, .82]);
-  const head = new THREE.Group(); head.position.set(0, 2.75, 0); bot.add(head);
-  add(new RB(2.1, 1.5, 1.6, 6, .5), clay(0xfffaf0), head);
-  add(new RB(1.6, .8, .2, 5, .2), clay(0x12333d), head, [0, .02, .74]);                // 얼굴 화면
-  const eyeMat = new THREE.MeshStandardMaterial({ color: 0x8fe3ff, emissive: 0x3fb2f5, emissiveIntensity: 1.2, roughness: .3 });
-  const eyes = [-.38, .38].map(x => add(new THREE.SphereGeometry(.16, 24, 24), eyeMat, head, [x, .05, .86]));
-  const cheekM = clay(0xffb084);
-  [-.75, .75].forEach(x => add(new THREE.SphereGeometry(.12, 16, 16), cheekM, head, [x, -.35, .76]).scale.set(1, .6, .4));
-  add(new THREE.CylinderGeometry(.05, .05, .5, 12), clay(0x12333d), head, [0, 1, 0]);
-  const ant = add(new THREE.SphereGeometry(.18, 24, 24), new THREE.MeshStandardMaterial({ color: 0xf2c418, emissive: 0xf2c418, emissiveIntensity: .35, roughness: .5 }), head, [0, 1.32, 0]);
-  [-1.1, 1.1].forEach(x => add(new THREE.SphereGeometry(.24, 20, 20), clay(0xDB4A22), head, [x, 0, 0]).scale.set(.5, 1, 1));  // 귀
-  const armL = new THREE.Group(), armR = new THREE.Group(); armL.position.set(-1.05, 1.8, 0); armR.position.set(1.05, 1.8, 0); bot.add(armL, armR);
-  add(new THREE.CapsuleGeometry(.22, .7, 8, 16), clay(0x0E86CC), armL, [0, -.45, 0]);
-  add(new THREE.CapsuleGeometry(.22, .7, 8, 16), clay(0x0E86CC), armR, [0, -.45, 0]);
-  add(new THREE.SphereGeometry(.28, 20, 20), clay(0xfffaf0), armL, [0, -.95, 0]);
-  add(new THREE.SphereGeometry(.28, 20, 20), clay(0xfffaf0), armR, [0, -.95, 0]);
-  armL.rotation.z = -.25; armR.rotation.z = .25;
-  [-.6, .6].forEach(x => add(new THREE.CylinderGeometry(.42, .42, .5, 28), clay(0x12333d), bot, [x, .42, 0]).rotation.z = Math.PI / 2);   // 바퀴
-
-  // ----- 상상나래 로고 꽃 (점토로 빚은 꽃잎) -----
-  const P = [['#DB4A22', 'M75,92 C82,74 94,52 90,28 C87,10 68,4 59,13 C51,21 56,31 63,40 C71,53 77,70 75,92 Z'],
-             ['#7AB040', 'M70,90 C64,66 52,44 35,36 C23,30 10,35 11,47 C12,58 25,62 37,64 C51,67 63,76 70,90 Z'],
-             ['#0E86CC', 'M64,88 C51,77 33,71 17,72 C7,73 3,83 9,88 C15,93 26,90 37,88 C47,86 56,86 64,88 Z']];
-  const shapeOf = d => { const s = new THREE.Shape(), n = d.match(/-?\d+(\.\d+)?/g).map(Number); let i = 0;
-    s.moveTo(n[i] - 70, 90 - n[i + 1]); i += 2;
-    while (i + 5 < n.length) { s.bezierCurveTo(n[i] - 70, 90 - n[i + 1], n[i + 2] - 70, 90 - n[i + 3], n[i + 4] - 70, 90 - n[i + 5]); i += 6; } return s; };
-  const flower = new THREE.Group(); flower.position.set(2.2, .1, .9); world.add(flower);
-  add(new THREE.CylinderGeometry(.9, 1.05, .7, 40), clay(0xDB4A22), flower, [0, .35, 0]);        // 화분
-  add(new THREE.CylinderGeometry(.85, .85, .12, 40), clay(0x8a5a3a), flower, [0, .72, 0]);
-  const bloom = new THREE.Group(); bloom.position.set(0, .7, 0); flower.add(bloom);
-  const petals = P.map(([c, d], k) => {
-    const g = new THREE.ExtrudeGeometry(shapeOf(d), { depth: 7, bevelEnabled: true, bevelThickness: 4, bevelSize: 3, bevelSegments: 8, curveSegments: 28 });
-    g.translate(0, 0, -5.5);
-    const piv = new THREE.Group(); bloom.add(piv);
-    const m = add(g, clay(c), piv); m.scale.setScalar(.03); m.position.z = (k - 1) * .12;
-    return piv;
-  });
-
-  // 작은 점토 별·구름
-  const cloud = new THREE.Group(); cloud.position.set(-2.8, 5, -1.5); world.add(cloud);
-  [[0, 0, .55], [.55, .1, .45], [-.55, .05, .4], [.25, .35, .4]].forEach(([x, y, r]) => add(new THREE.SphereGeometry(r, 24, 24), clay(0xffffff), cloud, [x, y, 0]));
-
-  // 크기 맞춤
-  let W = 1, H = 1;
-  const resize = () => { W = box.clientWidth; H = box.clientHeight; renderer.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix(); };
-  new ResizeObserver(resize).observe(box); resize();
-
-  // 마우스로 돌리기 + 따라보기
-  let drag = false, x0 = 0, rotY = -.25, vel = 0, mx = 0, my = 0;
-  canvas.addEventListener('pointerdown', e => { drag = true; x0 = e.clientX; canvas.setPointerCapture(e.pointerId); canvas.style.cursor = 'grabbing'; });
-  canvas.addEventListener('pointermove', e => { const r = box.getBoundingClientRect(); mx = (e.clientX - r.left) / r.width - .5; my = (e.clientY - r.top) / r.height - .5;
-    if (drag) { vel = (e.clientX - x0) * .008; rotY += vel; x0 = e.clientX; } });
-  addEventListener('pointerup', () => { drag = false; canvas.style.cursor = 'grab'; });
-  addEventListener('mousemove', e => { if (!drag) { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; } });
-
-  let visible = true; new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(box);
-  const pops = [ground, bot, flower, cloud]; pops.forEach(o => o.scale.setScalar(.001));
-  const clock = new THREE.Clock(); let blink = 0;
-  const ease = t => t < 0 ? 0 : t > 1 ? 1 : 1 + 2.4 * Math.pow(t - 1, 3) + 1.4 * Math.pow(t - 1, 2);   // 통통 튀는 등장
+<script>
+/* ---------- 히어로: 마우스 따라 살짝 움직이는 캐릭터 ---------- */
+(function () {
+  var st = document.getElementById('stage3d'); if (!st || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var chars = st.querySelectorAll('.char'), tx = 0, ty = 0, x = 0, y = 0;
+  addEventListener('mousemove', function (e) { tx = e.clientX / innerWidth - .5; ty = e.clientY / innerHeight - .5; });
   (function loop() {
+    x += (tx - x) * .08; y += (ty - y) * .08;
+    chars.forEach(function (c) { var d = +c.getAttribute('data-depth'); c.style.transform = 'translate(' + (x * d) + 'px,' + (y * d * .5) + 'px) rotateY(' + (x * 10) + 'deg)'; });
     requestAnimationFrame(loop);
-    if (!visible) return;
-    const t = clock.getElapsedTime();
-    pops.forEach((o, i) => o.scale.setScalar(Math.max(.001, ease((t - .4 - i * .18) / .7))));
-    if (!drag) { vel *= .95; rotY += vel + .0015; rotY += (-.25 + mx * .5 - rotY) * .01; }
-    world.rotation.y = rotY;
-    // 로봇: 통통 뛰고, 고개로 마우스 따라보기, 손 흔들기
-    bot.position.y = Math.abs(Math.sin(t * 2.2)) * .18;
-    body.scale.set(1 + Math.sin(t * 4.4) * .015, 1 - Math.sin(t * 4.4) * .02, 1);
-    head.rotation.y += ((mx * .9) - head.rotation.y) * .08;
-    head.rotation.x += ((my * .4) - head.rotation.x) * .08;
-    armR.rotation.z = .25 + Math.sin(t * 6) * .35 + .9; armR.rotation.x = Math.sin(t * 3) * .1;
-    armL.rotation.z = -.25 - Math.sin(t * 2.2) * .08;
-    ant.position.x = Math.sin(t * 5) * .06;
-    heart.material.emissiveIntensity = .4 + Math.abs(Math.sin(t * 3)) * .8;
-    blink -= 1 / 60; if (blink < -3) blink = .12; eyes.forEach(e => e.scale.y = blink > 0 ? .12 : 1);
-    // 꽃잎: 바람에 살랑
-    petals.forEach((p, i) => { p.rotation.z = Math.sin(t * 1.4 + i) * .06; p.rotation.y = Math.sin(t * .9 + i * 2) * .12; });
-    bloom.position.y = .7 + Math.sin(t * 1.6) * .05;
-    cloud.position.x = -2.8 + Math.sin(t * .4) * .6;
-    cam.lookAt(0, 1.6, 0);
-    renderer.render(scene, cam);
   })();
-}
+})();
 </script>
 </body>
 </html>
